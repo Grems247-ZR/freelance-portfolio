@@ -1,0 +1,13 @@
+id,message,channel
+1,"I was charged twice this month, please refund the extra payment",email
+2,"The app crashes every time I upload a CSV file",chat
+3,"Would be nice to have dark mode and keyboard shortcuts",chat
+4,"I cannot sign in after changing my password",email
+5,"Thanks, the new dashboard is great!",chat
+6,"Billing invoice shows wrong tax amount, this is unacceptable",email
+7,"How do I export my report to Excel?",chat
+8,"Feature request: support for Google Sheets sync",email
+9,"Login error says account locked",chat
+10,"The chart page is broken on Safari",email
+11,"Can I change my account email address?",chat
+12,"Worst support ever, my payment failed and nobody replied",email

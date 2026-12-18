@@ -1,0 +1,13 @@
+id,message,channel,category,sentiment,summary
+1,"I was charged twice this month, please refund the extra payment",email,billing,negative,"I was charged twice this month, please refund the extra"
+2,The app crashes every time I upload a CSV file,chat,bug,neutral,The app crashes every time I upload a CSV file
+3,Would be nice to have dark mode and keyboard shortcuts,chat,feature_request,neutral,Would be nice to have dark mode and keyboard shortcuts
+4,I cannot sign in after changing my password,email,account,neutral,I cannot sign in after changing my password
+5,"Thanks, the new dashboard is great!",chat,other,positive,"Thanks, the new dashboard is great!"
+6,"Billing invoice shows wrong tax amount, this is unacceptable",email,billing,negative,"Billing invoice shows wrong tax amount, this is unacceptable"
+7,How do I export my report to Excel?,chat,other,neutral,How do I export my report to Excel?
+8,Feature request: support for Google Sheets sync,email,feature_request,neutral,Feature request: support for Google Sheets sync
+9,Login error says account locked,chat,bug,neutral,Login error says account locked
+10,The chart page is broken on Safari,email,bug,negative,The chart page is broken on Safari
+11,Can I change my account email address?,chat,feature_request,neutral,Can I change my account email address?
+12,"Worst support ever, my payment failed and nobody replied",email,billing,negative,"Worst support ever, my payment failed and nobody replied"

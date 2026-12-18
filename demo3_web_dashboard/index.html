@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Quick Insights</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1c2430; --muted: #6b7685;
+    --line: #e3e7ee; --accent: #2f6fec; --accent-soft: #e8f0fe; --ok: #1a7f4b; --err: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--ink); }
+  header { padding: 28px 24px 8px; max-width: 1080px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); }
+  main { max-width: 1080px; margin: 0 auto; padding: 16px 24px 48px; display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  #drop { border: 2px dashed #c3ccd9; border-radius: 12px; padding: 34px 18px; text-align: center;
+    color: var(--muted); cursor: pointer; transition: 0.15s; }
+  #drop.hover { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+  #drop strong { color: var(--ink); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; border: 1px solid var(--line); background: #fff; color: var(--ink);
+    padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat .k { color: var(--muted); font-size: 12px; }
+  .stat .v { font-size: 20px; font-weight: 600; margin-top: 2px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .chart-wrap { position: relative; }
+  canvas { width: 100%; height: 260px; display: block; }
+  .err { color: var(--err); font-size: 14px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .table-scroll { max-height: 320px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { position: sticky; top: 0; background: #fafbfc; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  select, input[type=search] { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: #fff; }
+  .hidden { display: none; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 12px 0 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CSV Quick Insights</h1>
+  <div class="sub">Drop a CSV file to get instant summaries, charts and a filterable table — everything runs locally in your browser.</div>
+</header>
+<main>
+  <div class="card">
+    <div id="drop" tabindex="0" role="button" aria-label="Choose or drop a CSV file">
+      <strong>Drop a CSV here</strong> or click to choose a file · <span class="muted">nothing is uploaded</span>
+      <input id="file" type="file" accept=".csv,text/csv" class="hidden">
+    </div>
+    <div id="msg" class="err" style="margin-top:10px"></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="muted" style="margin-bottom:8px">Dataset summary</div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px">
+          <div class="muted">Numeric column profile</div>
+          <select id="numSel" aria-label="Numeric column"></select>
+        </div>
+        <div class="stats" id="numStats"></div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px">
+          <div class="muted">Aggregate by category</div>
+          <div class="row">
+            <select id="catSel" aria-label="Category column"></select>
+            <select id="aggVal" aria-label="Value column"></select>
+            <select id="aggFn" aria-label="Aggregation">
+              <option value="sum">Sum</option>
+              <option value="mean">Mean</option>
+              <option value="count">Count</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="barChart" aria-label="Bar chart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px">
+          <div class="muted">Distribution</div>
+          <select id="histSel" aria-label="Histogram column"></select>
+        </div>
+        <div class="chart-wrap"><canvas id="histChart" aria-label="Histogram"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px">
+        <div class="muted">Data preview <span id="rowCount"></span></div>
+        <input id="search" type="search" placeholder="Filter rows…" aria-label="Filter rows">
+      </div>
+      <div class="table-scroll"><table id="table"></table></div>
+    </div>
+  </div>
+</main>
+<footer>Demo — pure HTML/CSS/JS, no dependencies, no network calls.</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const drop = $("drop"), fileInput = $("file"), msg = $("msg"), app = $("app");
+  const MAX_PREVIEW = 300;
+
+  // ---------- CSV parsing (quoted fields, embedded commas/newlines) ----------
+  function parseCSV(text) {
+    const rows = []; let row = [], cur = "", inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else inQ = false; }
+        else cur += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ",") { row.push(cur); cur = ""; }
+      else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+      else if (c === "\r") { /* skip */ }
+      else cur += c;
+    }
+    if (cur.length || row.length) { row.push(cur); rows.push(row); }
+    const nonEmpty = rows.filter(r => r.some(v => v.trim() !== ""));
+    if (!nonEmpty.length) return { headers: [], data: [] };
+    const headers = nonEmpty[0].map((h, i) => (h.trim() || "col_" + (i + 1)));
+    const data = nonEmpty.slice(1).map(r => {
+      const o = {};
+      headers.forEach((h, i) => o[h] = (r[i] ?? "").trim());
+      return o;
+    });
+    return { headers, data };
+  }
+
+  const toNum = v => {
+    if (v === null || v === undefined || v === "") return NaN;
+    const n = Number(String(v).replace(/[$,%\s]/g, ""));
+    return isFinite(n) ? n : NaN;
+  };
+  const fmt = (n, d = 2) => !isFinite(n) ? "—" : Math.abs(n) >= 1e6 ? n.toLocaleString(undefined, {maximumFractionDigits: 0}) : n.toLocaleString(undefined, {maximumFractionDigits: d});
+
+  // ---------- State ----------
+  let state = { headers: [], data: [], numCols: [], catCols: [] };
+
+  function ingest(text, name) {
+    msg.textContent = "";
+    try {
+      const { headers, data } = parseCSV(text);
+      if (!headers.length || !data.length) throw new Error("No rows found — is this a valid CSV with a header row?");
+      const isNum = h => data.filter(r => isFinite(toNum(r[h]))).length >= Math.max(2, data.length * 0.3);
+      // put ID-like columns (almost all unique) last so charts default to meaningful measures
+      const uniq = h => new Set(data.map(r => r[h])).size;
+      const numCols = headers.filter(isNum).sort((a, b) => (uniq(a) > data.length * 0.9) - (uniq(b) > data.length * 0.9));
+      const catCols = headers.filter(h => !numCols.includes(h))
+        .sort((a, b) => uniq(a) - uniq(b));
+      state = { headers, data, numCols, catCols };
+      renderAll();
+      app.classList.remove("hidden");
+      drop.classList.add("hidden");
+    } catch (e) {
+      msg.textContent = "Could not read " + (name || "file") + ": " + e.message;
+    }
+  }
+
+  function renderAll() {
+    // Summary stats
+    $("stats").innerHTML = [
+      ["Rows", fmt(state.data.length, 0)],
+      ["Columns", state.headers.length],
+      ["Numeric columns", state.numCols.length],
+      ["Category columns", state.catCols.length],
+    ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+    fillSelect($("numSel"), state.numCols);
+    fillSelect($("aggVal"), state.numCols);
+    fillSelect($("histSel"), state.numCols);
+    fillSelect($("catSel"), state.catCols.length ? state.catCols : state.headers);
+
+    renderNumStats();
+    renderBar();
+    renderHist();
+    renderTable();
+  }
+
+  function fillSelect(sel, cols) {
+    const prev = sel.value;
+    sel.innerHTML = cols.map(c => `<option>${esc(c)}</option>`).join("");
+    if (cols.includes(prev)) sel.value = prev;
+  }
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+  function colValues(col) { return state.data.map(r => toNum(r[col])).filter(isFinite); }
+
+  function renderNumStats() {
+    const col = $("numSel").value;
+    if (!col) { $("numStats").innerHTML = '<span class="muted">No numeric columns detected.</span>'; return; }
+    const vals = colValues(col);
+    const n = vals.length;
+    const mean = vals.reduce((a, b) => a + b, 0) / (n || 1);
+    const sorted = [...vals].sort((a, b) => a - b);
+    const median = n ? (n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2) : NaN;
+    const min = sorted[0], max = sorted[n - 1];
+    $("numStats").innerHTML = [
+      ["Count", fmt(n, 0)], ["Mean", fmt(mean)], ["Median", fmt(median)],
+      ["Min", fmt(min)], ["Max", fmt(max)], ["Sum", fmt(vals.reduce((a, b) => a + b, 0))],
+    ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  }
+
+  // ---------- Charts (canvas, devicePixelRatio aware) ----------
+  function setupCanvas(cv) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+
+  function renderBar() {
+    const cv = $("barChart"), { ctx, w, h } = setupCanvas(cv);
+    const cat = $("catSel").value, valCol = $("aggVal").value, fn = $("aggFn").value;
+    const groups = new Map();
+    for (const r of state.data) {
+      const k = r[cat] || "(blank)";
+      if (!groups.has(k)) groups.set(k, []);
+      if (fn === "count") groups.get(k).push(1);
+      else { const n = toNum(r[valCol]); if (isFinite(n)) groups.get(k).push(n); }
+    }
+    let entries = [...groups.entries()].map(([k, arr]) => {
+      const v = fn === "sum" ? arr.reduce((a, b) => a + b, 0) : fn === "mean" ? arr.reduce((a, b) => a + b, 0) / (arr.length || 1) : arr.length;
+      return [k, v];
+    }).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    if (!entries.length) { ctx.fillStyle = "#6b7685"; ctx.font = "13px sans-serif"; ctx.fillText("No data", 12, 22); return; }
+
+    const rotate = entries.length > 6;
+    const padL = 56, padR = 16, padT = 14, padB = rotate ? 76 : 56;
+    const max = Math.max(...entries.map(e => e[1]), 0) || 1;
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+    const step = plotW / entries.length;
+    const bw = Math.max(8, Math.min(46, step * 0.62));
+
+    ctx.strokeStyle = "#e3e7ee"; ctx.lineWidth = 1;
+    ctx.fillStyle = "#6b7685"; ctx.font = "11px sans-serif";
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + plotH - (plotH * i / 4);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      const v = max * i / 4;
+      ctx.textAlign = "right"; ctx.fillText(fmt(v, 1), padL - 6, y + 4);
+    }
+    entries.forEach(([k, v], i) => {
+      const x = padL + i * step + (step - bw) / 2;
+      const bh = (v / max) * plotH;
+      ctx.fillStyle = "#2f6fec";
+      roundRect(ctx, x, padT + plotH - bh, bw, bh, 3); ctx.fill();
+      ctx.fillStyle = "#6b7685";
+      const label = k.length > 12 ? k.slice(0, 11) + "…" : k;
+      if (rotate) {
+        ctx.save();
+        ctx.translate(x + bw / 2, padT + plotH + 12);
+        ctx.rotate(-Math.PI / 5);
+        ctx.textAlign = "right";
+        ctx.fillText(label, 0, 0);
+        ctx.restore();
+      } else {
+        ctx.textAlign = "center";
+        ctx.fillText(label, x + bw / 2, padT + plotH + 16);
+      }
+    });
+    ctx.fillStyle = "#6b7685"; ctx.textAlign = "left";
+    ctx.fillText(`${fn}(${fn === "count" ? "rows" : valCol}) by ${cat}`, padL, h - 6);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function renderHist() {
+    const cv = $("histChart"), { ctx, w, h } = setupCanvas(cv);
+    const col = $("histSel").value;
+    const vals = colValues(col);
+    if (!vals.length) { ctx.fillStyle = "#6b7685"; ctx.font = "13px sans-serif"; ctx.fillText("No data", 12, 22); return; }
+    const min = Math.min(...vals), max = Math.max(...vals);
+    const bins = Math.min(20, Math.max(5, Math.ceil(Math.sqrt(vals.length))));
+    const width = (max - min) / bins || 1;
+    const counts = new Array(bins).fill(0);
+    vals.forEach(v => { counts[Math.min(bins - 1, Math.floor((v - min) / width))]++; });
+    const padL = 48, padR = 14, padT = 14, padB = 46;
+    const pmax = Math.max(...counts) || 1;
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+    const bw = plotW / bins;
+
+    ctx.strokeStyle = "#e3e7ee"; ctx.fillStyle = "#6b7685"; ctx.font = "11px sans-serif";
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + plotH - plotH * i / 4;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      ctx.textAlign = "right"; ctx.fillText(fmt(pmax * i / 4, 0), padL - 6, y + 4);
+    }
+    counts.forEach((c, i) => {
+      const bh = plotH * c / pmax;
+      ctx.fillStyle = "#2f6fec";
+      roundRect(ctx, padL + i * bw + 1, padT + plotH - bh, Math.max(2, bw - 2), bh, 2); ctx.fill();
+    });
+    ctx.fillStyle = "#6b7685"; ctx.textAlign = "left";
+    ctx.fillText(fmt(min, 1), padL, h - 24);
+    ctx.textAlign = "right"; ctx.fillText(fmt(max, 1), w - padR, h - 24);
+    ctx.textAlign = "center"; ctx.fillText(`Distribution of ${col}`, padL + plotW / 2, h - 6);
+  }
+
+  function renderTable() {
+    const q = ($("search").value || "").toLowerCase();
+    const rows = q ? state.data.filter(r => state.headers.some(h => String(r[h]).toLowerCase().includes(q))) : state.data;
+    $("rowCount").textContent = `(${rows.length.toLocaleString()} of ${state.data.length.toLocaleString()} rows)`;
+    const head = "<tr>" + state.headers.map(h => `<th>${esc(h)}</th>`).join("") + "</tr>";
+    const body = rows.slice(0, MAX_PREVIEW).map(r => "<tr>" + state.headers.map(h => `<td>${esc(r[h])}</td>`).join("") + "</tr>").join("");
+    $("table").innerHTML = head + body + (rows.length > MAX_PREVIEW ? `<tr><td colspan="${state.headers.length}" class="muted">Showing first ${MAX_PREVIEW} rows — use the filter to narrow down.</td></tr>` : "");
+  }
+
+  // ---------- Events ----------
+  drop.addEventListener("click", () => fileInput.click());
+  drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener("change", () => { const f = fileInput.files[0]; if (f) readFile(f); });
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("hover"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("hover"); }));
+  drop.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+
+  function readFile(f) {
+    const reader = new FileReader();
+    reader.onload = () => ingest(String(reader.result), f.name);
+    reader.onerror = () => { msg.textContent = "Could not read " + f.name; };
+    reader.readAsText(f);
+  }
+
+  ["numSel".toString()].forEach(id => $(id).addEventListener("change", renderNumStats));
+  $("aggVal").addEventListener("change", renderBar);
+  $("catSel").addEventListener("change", renderBar);
+  $("aggFn").addEventListener("change", renderBar);
+  $("histSel").addEventListener("change", renderHist);
+  $("search").addEventListener("input", renderTable);
+  window.addEventListener("resize", () => { if (!app.classList.contains("hidden")) { renderBar(); renderHist(); } });
+})();
+</script>
+</body>
+</html>

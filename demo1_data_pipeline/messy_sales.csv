@@ -1,0 +1,182 @@
+Order ID,Date,Region,Product,Units,Unit Price
+999,2026-06-15,west,widget a,5,12.06
+1001,2026-09-17, north ,widget a,27,46.33
+1002,2026-10-17,East ,Widget A,38,48.28
+1003,2026-04-24,south,Widget A,10,47.82
+1004,2026-04-03,East ,Widget A,36,47.33
+1005,2026-09-12,west,Service Z,30,38.99
+1006,2026-04-03,East ,Service Z,N/A,30.76
+1007,,west,Widget A,22,41.67
+1008,2026-02-09,West,Gadget Y,23,48.49
+1009,2026-02-17,,Widget B,5,
+1010,2026-05-26,west,Service Z,23,39.63
+1011,2026-04-22,south,Widget B,26,70.36
+1012,2026-08-18,East,Gadget X,28,25.88
+1013,2026-07-03,west,Service Z,10,16.35
+1014,2026-04-04,East,Widget B,N/A,47.48
+1015,2026-09-21, north ,Gadget Y,36,34.92
+1016,2026-07-25,East ,Widget A,,30.5
+1016,2026-01-01,south,Gadget Y,24,10.27
+1018,2026-07-12,East,widget a,39,14.21
+1019,2026-08-27,,Gadget X,10,
+1020,2026-01-12,West,widget a,35,61.86
+1021,2026-02-16,East,Service Z,11,21.71
+1022,2026-09-15,East ,Widget B,13,66.37
+1023,2026-04-27,,widget a,2,64.26
+1024,2026-04-10,West,Service Z,23,32.35
+1025,2026-04-27,East ,Gadget X,31,72.52
+1026,2026-09-03,West,Service Z,6,13.99
+1027,2026-04-13,south,Gadget X,22,$59.14
+1028,2026-02-13,south,Service Z,9,
+1029,2026-08-31,West,Service Z,36,
+1030,2026-03-13,East ,Gadget X,14,
+1031,2026-10-06,south,Gadget X,,66.13
+1032,2026-09-14,south,widget a,2,63.24
+1033,2026-03-18,south,widget a,8,29.45
+1033,2026-10-12,South,Gadget X,4,25.77
+1035,2026-09-17, north ,Gadget X,5,50.94
+1036,2026-09-20,East,widget a,35,43.08
+1037,2026-09-25,East ,Widget B,9,34.43
+1038,2026-05-04,South,Gadget X,20,72.28
+1039,2026-07-07,East,widget a,30,76.44
+1040,2026-09-07,East ,widget a,28,35.29
+1041,2026-07-02,South,Widget B,2,39.4
+1042,2026-07-16,East,Widget B,5,73.89
+1043,2026-05-20,south,Widget A,9,68.72
+1044,2026-05-13,south,Gadget X,33,57.53
+1045,2026-01-30,south,Service Z,5,6.26
+1046,2026-05-14,East ,Widget A,,$36.33
+1047,2026-01-23,East ,Gadget Y,11,18.59
+1048,2026-06-06,East ,Gadget Y,33,25.29
+1049,2026-05-09, north ,Widget A,N/A,43.57
+1050,2026-08-17,west,Widget A,35,34.48
+1050,2026-04-21,West,widget a,9,31.07
+1052,2026-03-08,South,Widget A,17,9.16
+1053,2026-07-15,East,Gadget Y,19,18.9
+1054,2026-06-18,West,Gadget Y,20,18.72
+1055,2026-02-12,East,Gadget X,13,63.22
+1056,2026-02-15,west,widget a,26,
+1057,2026-03-21,west,Service Z,32,59.31
+1058,2026-09-20,west,Service Z,33,44.28
+1059,2026-10-27,East ,Service Z,3,76.96
+1060,, north ,Gadget Y,35,41.7
+1061,2026-02-05,South,Service Z,5,40.54
+1062,2026-05-16,East ,widget a,30,33.69
+1063,2026-05-28,East ,Widget A,,60.74
+1064,2026-10-18, north ,widget a,32,55.4
+1065,2026-09-08,East,Widget B,30,79.5
+1066,2026-06-09,,Widget A,30,77.61
+1067,2026-05-18,East ,Gadget X,14,$61.06
+1067,2026-03-09,East,Gadget Y,24,72.33
+1069,2026-01-13, north ,widget a,29,59.54
+1070,2026-07-12,South,Widget B,1,30.37
+1071,2026-04-11, north ,Service Z,19,9.87
+1072,2026-02-09,west,Widget B,4,8.87
+1073,2026-03-18,East,widget a,21,33.0
+1074,2026-01-15,west,Service Z,36,58.97
+1075,2026-07-30,south,Gadget X,19,73.39
+1076,2026-03-29,west,Gadget X,20,60.41
+1077,2026-07-27,East ,Service Z,36,13.98
+1078,2026-02-08,,widget a,29,79.74
+1079,2026-03-13,East ,Gadget Y,12,11.83
+1080,2026-05-13,East ,Gadget Y,27,60.94
+1081,2026-05-19, north ,Widget B,37,14.44
+1082,2026-04-21,East,Widget A,25,38.44
+1083,2026-01-12, north ,widget a,31,41.74
+1084,2026-09-28,,Gadget X,7,16.41
+1084,2026-02-25,,Service Z,3,22.44
+1086,2026-06-05,East,widget a,28,13.41
+1087,2026-09-26,East ,Gadget Y,15,5.09
+1088,2026-08-24,West,Widget B,16,22.61
+1089,2026-07-30,East,Service Z,,53.54
+1090,2026-04-27,west,Service Z,15,57.19
+1091,2026-07-05,west,Service Z,19,42.87
+1092,2026-04-13,East ,Widget B,15,71.7
+1093,2026-09-11,south,Gadget Y,32,54.9
+1094,2026-03-16, north ,Gadget X,39,$9.51
+1095,2026-06-10,South,Service Z,11,18.91
+1096,2026-08-28,East,Widget A,25,78.87
+1097,2026-02-25,South,Widget A,23,71.39
+1098,2026-04-17,West,Gadget X,20,37.43
+1099,2026-08-31,West,widget a,29,32.32
+1100,2026-01-16,west,Service Z,26,7.61
+1101,2026-02-02,West,Gadget Y,22,51.27
+1101,2026-06-12,East,Widget B,N/A,9.9
+1103,2026-02-24,,Gadget X,25,73.52
+1104,2026-03-09,south,Gadget X,N/A,50.54
+1105,2026-06-13,West,Gadget X,39,19.8
+1106,2026-01-18,West,Gadget X,28,79.09
+1107,2026-02-13,South,widget a,29,14.97
+1108,2026-05-01,South,Service Z,19,47.52
+1109,2026-05-14,,widget a,16,26.1
+1110,2026-04-07,South,Widget B,16,22.35
+1111,2026-08-26,South,Widget A,,8.03
+1112,2026-03-03,East ,Widget A,38,10.63
+1113,,East,Gadget X,1,49.71
+1114,2026-06-24, north ,widget a,17,59.92
+1115,2026-07-29,West,Service Z,20,$42.17
+1116,2026-02-21,south,Gadget X,6,34.83
+1117,2026-05-26,East,Service Z,4,47.49
+1118,,West,Widget A,26,20.28
+1118,2026-03-22,South,Gadget X,26,32.35
+1120,2026-03-08, north ,Widget A,26,
+1121,2026-06-28,south,Widget B,5,41.79
+1122,2026-01-23,West,Gadget X,25,51.53
+1123,2026-03-24,East ,Service Z,40,67.19
+1124,2026-04-22,west,Widget A,11,14.23
+1125,2026-04-09, north ,Widget A,21,
+1126,,East ,Widget B,24,37.88
+1127,2026-09-08,East ,Gadget X,40,39.37
+1128,2026-08-31,South,Gadget X,,65.17
+1129,2026-01-21,south,Widget A,N/A,9.07
+1130,2026-07-13,south,Service Z,N/A,66.12
+1131,2026-09-09,south,Widget B,15,31.32
+1132,2026-05-21,south,Gadget X,31,24.72
+1133,2026-06-13, north ,Widget B,26,75.23
+1134,2026-07-12,East,widget a,34,31.98
+1135,2026-10-12,South,Gadget Y,35,34.57
+1135,2026-05-16,West,Gadget X,24,11.1
+1137,2026-01-25,East,Widget B,38,72.18
+1138,2026-01-18,south,widget a,28,32.31
+1139,2026-09-08, north ,widget a,N/A,12.98
+1140,2026-04-25,East,Gadget X,14,67.14
+1141,2026-01-08,south,widget a,5,70.35
+1142,2026-07-25, north ,Widget B,,48.39
+1143,2026-09-23,,Service Z,1,44.86
+1144,2026-02-23,East ,Widget A,13,53.2
+1145,2026-08-01,south,Gadget Y,5,8.64
+1146,2026-09-02, north ,Service Z,28,39.89
+1147,2026-08-20,East ,widget a,17,7.91
+1148,2026-05-15, north ,Service Z,36,56.43
+1149,2026-05-16,East ,Widget B,33,72.85
+1150,2026-04-14,West,widget a,25,22.94
+1151,2026-10-02,,Gadget X,1,37.79
+1152,2026-10-20,East ,Widget B,38,73.31
+1152,2026-03-24,south,Widget B,2,
+1154,2026-01-24,West,Widget A,35,9.95
+1155,2026-07-16,East ,Widget A,8,
+1156,2026-05-28,South,Gadget X,14,30.24
+1157,2026-06-29,East,Widget B,,50.15
+1158,2026-05-28, north ,Gadget Y,2,62.98
+1159,2026-01-25,East ,Gadget Y,6,26.53
+1160,2026-09-26,East,widget a,4,41.81
+1161,2026-06-27,East,Gadget Y,11,21.1
+1162,2026-09-13,South,widget a,6,79.33
+1163,2026-02-23,West,Service Z,26,71.89
+1164,2026-08-05, north ,Service Z,20,72.59
+1165,2026-07-14,East ,Service Z,9,61.59
+1166,2026-01-18,West,Widget B,29,60.65
+1167,2026-08-13,East,Service Z,9,53.2
+1168,2026-09-17,East,widget a,40,16.7
+1169,2026-06-17,West,Gadget Y,21,24.4
+1169,2026-02-22,South,widget a,10,64.62
+1171,,East ,Widget B,,34.13
+1172,2026-07-24,East ,Gadget X,19,15.64
+1173,2026-07-27,East ,Widget A,28,49.06
+1174,2026-04-28,East ,Service Z,8,28.48
+1175,2026-02-20,East ,Gadget X,11,36.77
+1176,2026-07-29,south,Gadget Y,21,34.15
+1177,2026-02-24,East,Widget A,11,76.35
+1178,2026-06-28,,Widget A,31,52.94
+1179,2026-09-25,west,Widget B,30,56.33
+1005,2026-09-12,west,Service Z,30,38.99
